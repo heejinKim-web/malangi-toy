@@ -10,15 +10,15 @@ const Malangi = () => {
     let conversation;
     let convClass;
 
-    if(count > 30){
+    if(count >= 30){
         faceClass = "malangi_angry";
         conversation = "아니, 그만 눌러!!!!";
         convClass = "angry";
-    }else if(count > 20){
+    }else if(count >= 20){
         faceClass = "malangi_annoyed";
         conversation = "왜 계속 누르는데?";
         convClass = "annoyed";
-    }else if(count > 10){
+    }else if(count >= 10){
         faceClass = "malangi_surprised";
         conversation = "뭐야, 계속 누르잖아?";
         convClass = "surprised";

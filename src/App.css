@@ -37,6 +37,7 @@ body{
    position:absolute;
    top:0; left:0;
    background-size:cover;
+   transition:background 0.2s ease;
 }
 
 .malangi_surprised{
@@ -44,6 +45,7 @@ body{
    position:absolute;
    top:0; left:0;
    background-size:cover;
+   transition:background 0.2s ease;
 }
 
 .malangi_annoyed{
@@ -51,6 +53,7 @@ body{
    position:absolute;
    top:0; left:0;
    background-size:cover;
+   transition:background 0.2s ease;
 }
 
 .malangi_angry{
@@ -58,6 +61,7 @@ body{
    position:absolute;
    top:0; left:0;
    background-size:cover;
+   transition:background 0.2s ease;
 }
 
 .malangi_face.pressed, .malangi_surprised.pressed, .malangi_annoyed.pressed, .malangi_angry.pressed{
