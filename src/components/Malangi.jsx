@@ -5,6 +5,7 @@ const Malangi = () => {
     const [pressed, setPressed] = useState(false);
     const [pressedface, setPressedFace] = useState(false);
     const cooldonnRef = useRef(null);
+    const faceTimerRef = useRef(null);
 
     let faceClass;
     let conversation;
@@ -29,16 +30,21 @@ const Malangi = () => {
     }
 
     const handlePress = () => {
+        if(faceTimerRef.current) {
+            clearTimeout(faceTimerRef.current);
+        }
+
         setPressed(true);
         setPressedFace(true);
-        setCount(prev =>  prev + 1);
+        setCount(prev => prev + 1);
     }
 
     const handleUp = () => {
         setPressed(false);
 
-        setTimeout(() => {
+        faceTimerRef.current = setTimeout(() => {
             setPressedFace(false);
+            faceTimerRef.current = null;
         }, 500);
     }
 
@@ -51,7 +57,7 @@ const Malangi = () => {
 
         cooldonnRef.current = setTimeout(() => {
             setCount(0);
-        }, 5000);
+        }, 10000);
 
         return () => {
             if(cooldonnRef.current){
@@ -59,6 +65,14 @@ const Malangi = () => {
             };
         };
     }, [count]);
+
+    useEffect(() => {
+        return () => {
+            if(faceTimerRef.current) {
+                clearTimeout(faceTimerRef.current);
+            }
+        };
+    }, []);
 
     return(
         <>
@@ -68,8 +82,8 @@ const Malangi = () => {
             <div className={`${faceClass} ${pressedface ? "pressed" : ""}`}></div>
             <div className={`malangi_blush ${faceClass}`}></div>
         </div>
-        <div className={`${convClass} malangi_state`}>
-            {conversation}
+        <div className={`${pressedface ? "pressed_state" : convClass} malangi_state`}>
+            {pressedface ? "꾸욱~" : conversation}
         </div>
         </>
     )
